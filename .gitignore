@@ -1,0 +1,11 @@
+# Entorno virtual y caché de Python
+venv/
+__pycache__/
+*.py[cod]
+
+# Variables de entorno locales (por si agregas alguna en el futuro)
+.env
+
+# Archivos multimedia de prueba
+*.mp3
+*.mp4
