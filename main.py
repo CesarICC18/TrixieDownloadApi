@@ -31,7 +31,11 @@ def health_check():
 
 @app.get("/info")
 def get_media_info(url: str):
-    ydl_opts = {"quiet": True, "noplaylist": True}
+    ydl_opts = {
+        "quiet": True,
+        "noplaylist": True,
+        "js_runtimes": {"node": {"path": "/usr/local/bin/node"}},
+    }
     try:
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
             info = ydl.extract_info(url, download=False)
@@ -79,6 +83,7 @@ def download_audio(request: AudioRequest, background_tasks: BackgroundTasks):
         "format": "bestaudio/best",
         "outtmpl": output_template,
         "noplaylist": True,
+        "js_runtimes": {"node": {"path": "/usr/local/bin/node"}},
         "postprocessors": [{
             "key": "FFmpegExtractAudio",
             "preferredcodec": "mp3",
@@ -113,6 +118,7 @@ def download_video(request: VideoRequest, background_tasks: BackgroundTasks):
         "outtmpl": output_template,
         "merge_output_format": "mp4",
         "noplaylist": True,
+        "js_runtimes": {"node": {"path": "/usr/local/bin/node"}},
     }
 
     try:
